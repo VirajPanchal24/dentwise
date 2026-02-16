@@ -46,7 +46,7 @@ function PricingSection() {
                 <div className="space-y-3">
                   <h3 className="text-2xl font-bold">Free</h3>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-bold">₹9</span>
+                    <span className="text-4xl font-bold">$0</span>
                     <span className="text-muted-foreground mb-1">/month</span>
                   </div>
                   <p className="text-muted-foreground">
@@ -98,7 +98,7 @@ function PricingSection() {
                   <h3 className="text-2xl font-bold">AI Basic</h3>
                   <div className="flex items-end gap-1">
                     <span className="text-4xl font-bold bg-linear-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-                      ₹29
+                      $9
                     </span>
                     <span className="text-muted-foreground mb-1">/month</span>
                   </div>
@@ -148,7 +148,7 @@ function PricingSection() {
                 <div className="space-y-3">
                   <h3 className="text-2xl font-bold">AI Pro</h3>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-bold">₹49</span>
+                    <span className="text-4xl font-bold">$19</span>
                     <span className="text-muted-foreground mb-1">/month</span>
                   </div>
                   <p className="text-muted-foreground">
