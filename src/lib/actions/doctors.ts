@@ -2,8 +2,8 @@
 
 import { Gender } from "@prisma/client";
 import { prisma } from "../prisma";
-import { revalidatePath } from "next/cache";
 import { generateAvatar } from "../utils";
+import { revalidatePath } from "next/cache";
 
 export async function getDoctors() {
   try {
@@ -35,8 +35,7 @@ interface CreateDoctorInput {
 
 export async function createDoctor(input: CreateDoctorInput) {
   try {
-    if (!input.name || !input.email)
-      throw new Error("Name and email are required");
+    if (!input.name || !input.email) throw new Error("Name and email are required");
 
     const doctor = await prisma.doctor.create({
       data: {
@@ -67,8 +66,7 @@ interface UpdateDoctorInput extends Partial<CreateDoctorInput> {
 export async function updateDoctor(input: UpdateDoctorInput) {
   try {
     // validate
-    if (!input.name || !input.email)
-      throw new Error("Name and email are required");
+    if (!input.name || !input.email) throw new Error("Name and email are required");
 
     const currentDoctor = await prisma.doctor.findUnique({
       where: { id: input.id },
@@ -105,5 +103,27 @@ export async function updateDoctor(input: UpdateDoctorInput) {
   } catch (error) {
     console.error("Error updating doctor:", error);
     throw new Error("Failed to update doctor");
+  }
+}
+
+export async function getAvailableDoctors() {
+  try {
+    const doctors = await prisma.doctor.findMany({
+      where: { isActive: true },
+      include: {
+        _count: {
+          select: { appointments: true },
+        },
+      },
+      orderBy: { name: "asc" },
+    });
+
+    return doctors.map((doctor) => ({
+      ...doctor,
+      appointmentCount: doctor._count.appointments,
+    }));
+  } catch (error) {
+    console.error("Error fetching available doctors:", error);
+    throw new Error("Failed to fetch available doctors");
   }
 }
