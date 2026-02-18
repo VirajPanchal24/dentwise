@@ -24,6 +24,15 @@ export async function POST(request: Request) {
       );
     }
 
+    // Skip email in development if not sending to verified email
+    if (process.env.NODE_ENV === "development" && userEmail !== "panchalviraj24@gmail.com") {
+      console.log("Skipping email in development for:", userEmail);
+      return NextResponse.json(
+        { message: "Email skipped in development", emailId: "dev-skip" },
+        { status: 200 },
+      );
+    }
+
     // send the email
     // do not use this in prod, only for testing purposes
     const { data, error } = await resend.emails.send({
