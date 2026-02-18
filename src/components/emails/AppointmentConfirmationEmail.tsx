@@ -36,7 +36,7 @@ function AppointmentConfirmationEmail({
         <Container style={container}>
           <Section style={logoContainer}>
             <Img
-              src="https://i.ibb.co.com/tRy6cC2/logo.png"
+              src="public/logo.png"
               width="50"
               height="50"
               alt="DentWise"
@@ -74,7 +74,7 @@ function AppointmentConfirmationEmail({
             <Text style={detailValue}>{price}</Text>
 
             <Text style={detailLabel}>Location</Text>
-            <Text style={detailValue}>Dental Center</Text>
+            <Text style={detailValue}>Shop No 12-1st Floor, Tower-5, Ghodbunder Road, Bhawani Nagar, Kasarvadavali, Thane West, Maharashtra 400615</Text>
           </Section>
 
           <Text style={text}>
@@ -109,7 +109,7 @@ function AppointmentConfirmationEmail({
 
 export default AppointmentConfirmationEmail;
 
-// 🤡🤡🤡🤡🤡 styles that were generated using AI 🤡🤡🤡🤡🤡
+// styles that were generated using AI
 const main = {
   backgroundColor: "#ffffff",
   fontFamily:

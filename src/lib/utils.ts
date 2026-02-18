@@ -30,7 +30,7 @@ export const formatIndianPhoneNumber = (value: string) => {
   return `+91 ${last10.slice(0, 5)} ${last10.slice(5, 10)}`;
 };
 
-//  ai generated 
+//  ai generated
 export const getNext5Days = () => {
   const dates = [];
   const tomorrow = new Date();
@@ -63,8 +63,43 @@ export const getAvailableTimeSlots = () => {
 };
 
 export const APPOINTMENT_TYPES = [
-  { id: "checkup", name: "Regular Checkup", duration: "60 min", price: "$120" },
-  { id: "cleaning", name: "Teeth Cleaning", duration: "45 min", price: "$90" },
-  { id: "consultation", name: "Consultation", duration: "30 min", price: "$75" },
-  { id: "emergency", name: "Emergency Visit", duration: "30 min", price: "$150" },
+  { id: "checkup", name: "Regular Checkup", duration: "15 min", price: "₹100" },
+  { id: "cleaning", name: "Teeth Cleaning", duration: "25 min", price: "₹150" },
+  {
+    id: "consultation",
+    name: "Consultation",
+    duration: "30 min",
+    price: "₹200",
+  },
+  {
+    id: "emergency",
+    name: "Emergency Visit",
+    duration: "30 min",
+    price: "₹250",
+  },
+  { id: "X-rays", name: "X-Rays", duration: "30 min", price: "₹550" },
+  {
+    id: "Restorative",
+    name: "Restorative Treatment",
+    duration: "20 min",
+    price: "₹300",
+  },
+  {
+    id: "Oral Surgery",
+    name: "Oral Surgery",
+    duration: "60 min",
+    price: "₹1500",
+  },
+  {
+    id: "Periodontal",
+    name: "Periodontal Treatment",
+    duration: "40 min",
+    price: "₹400",
+  },
+  {
+    id: "Endodontic",
+    name: "Endodontic Treatment",
+    duration: "45 min",
+    price: "₹350",
+  },
 ];
