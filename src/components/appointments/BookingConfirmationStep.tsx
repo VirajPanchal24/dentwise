@@ -74,11 +74,16 @@ function BookingConfirmationStep({
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Location</p>
-              <p className="font-medium">Dental Center</p>
+              <p className="font-medium">
+                Shop No 12-1st Floor, Tower-5, Ghodbunder Road, Bhawani Nagar,
+                Kasarvadavali, Thane West, Maharashtra 400615
+              </p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Cost</p>
-              <p className="font-medium text-primary">{appointmentType?.price}</p>
+              <p className="font-medium text-primary">
+                {appointmentType?.price}
+              </p>
             </div>
           </div>
         </CardContent>
