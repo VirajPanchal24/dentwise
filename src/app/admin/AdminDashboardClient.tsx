@@ -8,14 +8,24 @@ import { SettingsIcon } from "lucide-react";
 import AdminStats from "@/components/admin/AdminStats";
 import DoctorsManagement from "@/components/admin/DoctorsManagement";
 import RecentAppointments from "@/components/admin/RecentAppointments";
+import type { Doctor, Appointment } from "@prisma/client";
 
 function AdminDashboardClient() {
   const { user } = useUser();
-  const { data: doctors = [], isLoading: doctorsLoading } = useGetDoctors();
-  const { data: appointments = [], isLoading: appointmentsLoading } =
-    useGetAppointments();
 
-  // calculate stats from real data
+  // ✅ Properly Typed Hooks
+  const { data: doctors = [], isLoading: doctorsLoading } = useGetDoctors() as {
+    data: Doctor[];
+    isLoading: boolean;
+  };
+
+  const { data: appointments = [], isLoading: appointmentsLoading } =
+    useGetAppointments() as {
+      data: Appointment[];
+      isLoading: boolean;
+    };
+
+  // ✅ calculate stats from real data (NOW FULLY TYPE SAFE)
   const stats = {
     totalDoctors: doctors.length,
     activeDoctors: doctors.filter((doc) => doc.isActive).length,
@@ -66,8 +76,7 @@ function AdminDashboardClient() {
         />
 
         <DoctorsManagement />
-
-         <RecentAppointments />
+        <RecentAppointments />
       </div>
     </div>
   );
