@@ -29,7 +29,11 @@ function RecentAppointments() {
     const appointment = appointments.find((apt) => apt.id === appointmentId);
 
     const newStatus =
-      appointment?.status === "CONFIRMED" ? "COMPLETED" : "CONFIRMED";
+      appointment?.status === "CONFIRMED" 
+        ? "COMPLETED" 
+        : appointment?.status === "COMPLETED" 
+        ? "CANCELLED" 
+        : "CONFIRMED";
 
     updateAppointmentMutation.mutate({ id: appointmentId, status: newStatus });
   };
@@ -46,6 +50,12 @@ function RecentAppointments() {
         return (
           <Badge className="bg-green-100 text-green-800 hover:bg-green-100">
             Completed
+          </Badge>
+        );
+      case "CANCELLED":
+        return (
+          <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
+            Cancelled
           </Badge>
         );
       default:
