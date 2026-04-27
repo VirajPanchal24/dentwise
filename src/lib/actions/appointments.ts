@@ -1,6 +1,6 @@
 "use server";
 
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "../prisma";
 import { AppointmentStatus } from "@prisma/client";
 
@@ -134,11 +134,19 @@ export async function bookAppointment(input: BookAppointmentInput) {
       throw new Error("Doctor, date, and time are required");
     }
 
-    const user = await prisma.user.findUnique({ where: { clerkId: userId } });
-    if (!user)
-      throw new Error(
-        "User not found. Please ensure your account is properly set up.",
-      );
+    let user = await prisma.user.findUnique({ where: { clerkId: userId } });
+    
+    if (!user) {
+      const clerkUser = await currentUser();
+      user = await prisma.user.create({
+        data: {
+          clerkId: userId,
+          email: clerkUser?.emailAddresses[0]?.emailAddress || "",
+          firstName: clerkUser?.firstName || "",
+          lastName: clerkUser?.lastName || "",
+        },
+      });
+    }
 
     const appointment = await prisma.appointment.create({
       data: {
